@@ -1,0 +1,41 @@
+/**:
+  ros__parameters:
+    # Frame parameters
+    global_frame_id: "map"
+    odom_frame_id: "odom"
+    base_frame_id: "base_link"
+    laser_frame_id: ""  # Auto-resolve from TF
+    
+    # Algorithm parameters
+    use_gl_pose_sampler: true
+    use_mrf_failure_detector: true
+    num_particles: 2000
+    resample_alpha: 0.5
+    
+    # Motion model parameters (differential drive)
+    odom_alpha1: 0.2  # Rotation error from rotation
+    odom_alpha2: 0.2  # Rotation error from translation
+    odom_alpha3: 0.2  # Translation error from translation
+    odom_alpha4: 0.2  # Translation error from rotation
+    
+    # Sensor model parameters (likelihood field)
+    z_hit: 0.95       # Weight for hit measurement
+    z_rand: 0.05      # Weight for random measurement
+    sigma_hit: 0.2    # Standard deviation for hit measurement
+    laser_min_range: 0.1
+    laser_max_range: 30.0
+    max_beams: 30     # Maximum number of beams to process
+    downsample_factor: 1  # Downsample factor for scan processing
+    
+    # Convergence detection parameters
+    convergence_max_cov_xy: 0.1    # Maximum covariance in x/y for convergence (m²)
+    convergence_max_cov_yaw: 0.1   # Maximum covariance in yaw for convergence (rad²)
+    min_updates_before_converged: 10  # Minimum updates before marking as converged
+    
+    # Failure detection parameters
+    failure_likelihood_threshold: 0.1  # Threshold for failure detection
+    failure_max_consecutive: 5         # Max consecutive failures before relocalization
+    failure_alpha: 0.1                 # Smoothing factor for failure detection
+    
+    # Time parameters
+    use_sim_time: false

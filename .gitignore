@@ -1,0 +1,14 @@
+# ROS 2 build artifacts
+build/
+install/
+log/
+
+# Colcon + CMake caches
+.colcon/
+CMakeFiles/
+CMakeCache.txt
+*.cmake
+
+# Misc
+*.pyc
+__pycache__/
